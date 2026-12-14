@@ -25,6 +25,8 @@ curl http://127.0.0.1:8000/health
 
 ## Проверка блокировки
 
+В GitHub Actions запустите Secure build вручную с параметром `simulate_critical`. После проверки настоящего образа отдельный шаг подаёт синтетический отчёт в тот же скрипт. Контрольный прогон должен завершиться ошибкой на этом шаге. Ручной прогон не публикует образ.
+
 ```sh
 python -m pip install --require-hashes -r requirements.txt
 python -m pip install httpx
