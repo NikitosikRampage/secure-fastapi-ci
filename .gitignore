@@ -3,3 +3,4 @@ __pycache__/
 .env
 *.tar
 trivy.json
+sbom.cdx.json

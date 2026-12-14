@@ -45,6 +45,10 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/work" aquasec/trivy:0.77.0 image \
             --scanners vuln --format json --output /work/trivy.json --input /work/image.tar
+      - name: Record packages in the checked image
+        run: |
+          docker run --rm -v "$PWD:/work" aquasec/trivy:0.77.0 image \
+            --format cyclonedx --output /work/sbom.cdx.json --input /work/image.tar
       - name: Apply the image publication gate
         run: python ci/gate.py trivy.json
       - name: Demonstrate blocking on a synthetic report
@@ -54,12 +58,14 @@ jobs:
           {"SchemaVersion":2,"Results":[{"Vulnerabilities":[{"VulnerabilityID":"DEMO-CRITICAL","Severity":"CRITICAL"}]}]}
           JSON
           python ci/gate.py "$RUNNER_TEMP/simulated-trivy.json"
-      - name: Save scanner report
+      - name: Save vulnerability report and SBOM
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: trivy-report
-          path: trivy.json
+          name: image-security-reports
+          path: |
+            trivy.json
+            sbom.cdx.json
           if-no-files-found: ignore
       - name: Save the verified image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
