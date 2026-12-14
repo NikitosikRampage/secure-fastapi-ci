@@ -2,7 +2,7 @@
 
 [![Сборка main](https://github.com/NikitosikRampage/secure-fastapi-ci/actions/workflows/secure-build.yml/badge.svg?branch=main&event=push)](https://github.com/NikitosikRampage/secure-fastapi-ci/actions/workflows/secure-build.yml?query=branch%3Amain+event%3Apush)
 
-Демонстрационный проект по DevSecOps. FastAPI отвечает на `GET /health`, а GitHub Actions проверяет Python-зависимости, исходники и Docker-образ. После успешных проверок образ публикуется в GitHub Container Registry (GHCR).
+FastAPI-сервис с маршрутом `GET /health`. GitHub Actions запускает тесты, проверяет Python-зависимости и исходники, затем собирает и сканирует Docker-образ. После успешных проверок конвейер публикует образ в GitHub Container Registry (GHCR).
 
 ## Как проходит сборка
 
